@@ -1,0 +1,18 @@
+Certified bound (Proposition 1(a)) on the domain O: A >= 1, k/S <= 10
+  best d0 = 293,  u_min = 0.00339756659881,  q^-1(u_min) = 293.328299657
+  splice point v0 = 400 exceeds the bound: True
+
+Grid of O: A in {1, 1.25, 1.5, 1.75, 2}, S in {0.5, 0.75, 1}, k/S in {0.01, 0.1, 1, 3, 10}
+  points: 75; largest machine-assigned relative difficulty on the grid: 31.1759
+  max relative difference, frontier R (fast and slow vs head): 0.00e+00
+  max relative difference, clearing price u:                  0.00e+00
+  max relative difference, labeled inputs at 7 labels:        0.00e+00
+
+Outside O (A = 1, S = 1): frontier R and machine-assigned relative difficulty v*
+       k/S         R head         R fast         R slow      v* head      v* fast      v* slow
+     1e+01       2.219843       2.219843       2.219843        31.18        31.18        31.18
+     1e+02       4.026092       4.026092       4.026092        262.2        262.2        262.2
+     1e+03       7.765797       8.612719       7.092047         2412         5698         1237
+     1e+04      15.408216      24.129733      10.912228    2.321e+04    2.744e+05         4377
+     1e+05      30.965309      79.126979      15.990440    2.282e+05    1.827e+07    1.446e+04
+     1e+06      62.590363     283.875298      23.025226    2.264e+06    1.439e+09    4.649e+04

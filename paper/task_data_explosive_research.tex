@@ -1,0 +1,850 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\cO}{\mathcal O}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={What Task Data Reveal about Explosive Growth in Automated Research}}
+
+\title{What Task Data Reveal about Explosive Growth\\ in Automated Research}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Can observations of a research sector in which machines and scientists share tasks tell whether
+knowledge will reach infinity in finite time as machines take over research? We study a task-based research
+technology with complementary tasks, a known distribution of task difficulty, and machine productivity that
+falls with difficulty relative to knowledge. Compute is accumulated and is rival between goods and research.
+First, prices, output and the full task-by-task assignment of machines and scientists, observed on any set of
+states with knowledge bounded away from zero and bounded compute per scientist, identify machine productivity
+exactly up to the hardest task that machines perform there, and nothing beyond it. Second, with Pareto-type
+tails of difficulty and of machine productivity, research behaves like a Cobb-Douglas function of knowledge,
+compute and scientists; finite-time escape is impossible when a sum of returns that depends on the tail
+exponent of machine productivity is below one and feasible, under a side condition, when it exceeds one; at
+the critical sum, iterated-logarithm factors decide.
+Hence two economies can agree on all such observations while in one a fixed allocation escapes in
+finite time and in the other no allocation does. The numerical example is constructed, not evidence.
+\end{abstract}
+
+\noindent\textbf{Keywords:} artificial intelligence; automation of research; explosive growth; task-based
+production; weak links; identification; compute.
+
+\noindent\textbf{JEL codes:} O33, O41, O31, D24.
+
+\section{Introduction}
+
+A growing literature asks whether automating research with artificial intelligence could make knowledge grow
+without bound in finite time \cite{AJJ2019,Nordhaus2021,ErdilBesiroglu2023,TrammellKorinek2023,DHHK2026,RSI2026}. A recurring theme is that research
+consists of many tasks that are poor substitutes for each other, so that the tasks machines do worst act as
+weak links~\cite{Jones2011,JonesTonetti2026}. Whether an explosion happens then depends on how machine
+productivity behaves on the hardest tasks. This paper asks what observations of a research sector at finite
+scale can say about that question.
+
+We use a task model in which each research task has a difficulty $D$ drawn from a known distribution, a
+scientist performs every task with unit productivity, and a machine performs task $D$ with productivity
+$q(D/A)$, which falls with difficulty relative to knowledge $A$. Tasks are combined with an elasticity of
+substitution $\sigma<1$. Machines are accumulated capital (``compute''), and the same stock is used either to
+produce goods, from which more compute is built, or in research. The research technology is the least-cost
+assignment of machines and scientists to tasks: machines do the tasks on which they are relatively productive
+at the going price, scientists do the rest. The question is whether knowledge can reach infinity in finite
+time, which we call escape.
+
+The paper has three results.
+
+\emph{What data identify} (Theorem~\ref{thm:ident}). Suppose one observes, at each state in a set $\cO$ of
+knowledge levels and research budgets, research output, the relative price of machines, and the complete
+assignment of machine and scientist inputs to every task. Let $\bar v(\cO)$ be the largest relative
+difficulty at which machines are used anywhere in $\cO$. Then another productivity profile generates exactly
+the same observations on $\cO$ if and only if it coincides with $q$ on $[0,\bar v(\cO)]$. Proposition~\ref{prop:bound}
+shows that $\bar v(\cO)$ is finite whenever knowledge is bounded away from zero and compute per scientist is
+bounded on $\cO$; an explicit bound is given. Beyond $\bar v(\cO)$ the observations say nothing.
+
+\emph{When escape is possible} (Theorem~\ref{thm:escape}). Suppose the share of tasks harder than $d$ is
+of order $d^{-p}(\log d)^{-z}$ and machine productivity at relative difficulty $v$ is of order
+$v^{-\beta}(\log\log v)^{m}$. At high compute per scientist the research technology then behaves like
+$A^{b}k^{s}S^{1-s}$ up to logarithmic factors, with $b=p/(1-\sigma)$ and $s=p/((1-\sigma)\beta)$
+(Lemma~\ref{lem:reduced}), in line with the result of Jones~\cite{Jones2005} that Pareto distributions produce
+Cobb-Douglas forms. With research $\dot A=A^\phi R$ and goods $gA^\gamma k_0^\alpha$, escape is feasible if
+$\phi+b+s\gamma/(1-\alpha)>1$ (under a further condition on the tails) and impossible under every allocation if this sum is below one; at the critical
+value an integral test in the logarithmic exponents $z$ and $m$ decides. The compute elasticity $s$ depends
+on the tail exponent $\beta$ of machine productivity.
+
+\emph{Identical observations, opposite outcomes} (Theorem~\ref{thm:main}). Combining the two results, when
+$\phi+b<1<\phi+\gamma/(1-\alpha)$, for any bounded observation set and any productivity on the observed range there are two continuations that are
+observationally equivalent on that set; with one of them a fixed allocation of compute and scientists escapes
+from every initial state, and with the other no allocation escapes. In the critical case, for a particular logarithmic factor in the
+difficulty tail, the two continuations can have the same power tail and differ only by a factor $(\log\log v)^{m}$. The minimum time
+to reach a high level of knowledge is bounded for the first and grows without bound for the second
+(Corollary~\ref{cor:targets}).
+
+The qualitative point that data collected before machines reach the hardest tasks need not reveal those tasks
+is not new. Jones et al.~\cite[Appendix C]{RSI2026}, in a model with exogenous growth of compute, note that when the
+tasks on which machines improve most slowly are also the hardest, the path of their model coincides with the
+path under uniform improvement across tasks until machines perform every faster-improving task. What we add is the exact identified set for task-level data in a model with accumulated, rival
+compute, a sharp tail criterion for finite-time escape in that model, and the combination of the two.
+Section~\ref{sec:lit} discusses the relation to other work.
+
+Several limits should be stated at the outset. We study feasibility, not the choices of a planner or of
+markets: escape in the first economy is achieved by a fixed split of compute, and we do not show that an
+optimizing planner would choose to escape. The model takes the distribution of task difficulty as known and
+productivity as a function of difficulty relative to knowledge; both are strong restrictions, and the negative
+result would only be stronger without them. The observations are exact; we give no result for noisy data.
+The numerical example of Section~\ref{sec:example} is constructed to illustrate the theorems.
+
+\section{Model}\label{sec:model}
+
+\subsection{Tasks and the research technology}
+
+Research uses a continuum of tasks indexed by difficulty $D\in(0,\infty)$, distributed with c.d.f.\ $F$ and
+survivor function $B(d)=1-F(d)$. We assume that $F$ has a density that is positive on $(0,\infty)$; in
+particular $F$ has no atoms and $B(d)>0$ for every $d$. Let $\Q$ be the set of functions
+$q:[0,\infty)\to(0,1]$ that are continuous and strictly decreasing with $q(0)=1$ and $q(v)\to0$ as
+$v\to\infty$. At knowledge $A>0$ a machine performs task $D$ with productivity
+\[
+  Q_A(D)=q(D/A),\qquad q\in\Q,
+\]
+and a scientist performs every task with productivity one. Within a task the two inputs are perfect
+substitutes: with $m(D)$ units of compute and $n(D)$ units of scientist time, task services are
+$x(D)=Q_A(D)m(D)+n(D)$. Tasks are combined with elasticity $\sigma\in(0,1)$,
+\[
+  R=\Big(\int x(D)^{(\sigma-1)/\sigma}\,dF(D)\Big)^{\sigma/(\sigma-1)},
+\]
+with $R=0$ if $x=0$ on a set of positive $F$-measure. Given research compute $k\ge0$ and scientists $S\ge0$,
+the research frontier $R(A,k,S)$ is the supremum of $R$ over measurable $m,n\ge0$ with $\int m\,dF\le k$
+and $\int n\,dF\le S$. Write $a=1-\sigma\in(0,1)$ and, for a machine price $u>0$ relative to the scientist
+wage,
+\[
+  J_A(u)=\E\min\{1,(u/Q_A)^a\},\quad
+  E_A(u)=\E\big[Q_A^{-a}\mathbf 1\{Q_A>u\}\big],\quad
+  P_A(u)=\Pr(Q_A<u),
+\]
+\[
+  \Phi_A(u)=u^{-\sigma}\frac{E_A(u)}{P_A(u)},
+\]
+where expectations are over $D\sim F$. $J_A(u)^{1/a}$ is the unit cost of research at prices $(1,u)$.
+
+\begin{lemma}[Research frontier]\label{lem:frontier}
+Let $A,k,S>0$.
+\begin{enumerate}
+\item[(a)] $\Phi_A$ is continuous and strictly decreasing on $(0,1)$, tends to $\infty$ as $u\to0$ and to
+$0$ as $u\to1$. Hence there is a unique $u^*=u^*(A,k/S)\in(0,1)$ with $\Phi_A(u^*)=k/S$.
+\item[(b)] $R(A,k,S)=\min_{u>0}(S+uk)/J_A(u)^{1/a}=(S+u^*k)/J_A(u^*)^{1/a}$.
+\item[(c)] The frontier is attained by the allocation that uses compute only on $\{Q_A>u^*\}$ and scientists
+only on $\{Q_A<u^*\}$, with $n(D)=\zeta$ on scientist tasks and $m(D)=\zeta (u^*)^{-\sigma}Q_A(D)^{-a}$ on
+machine tasks, where $\zeta=S/P_A(u^*)$. Every allocation that attains the frontier coincides with this one
+$F$-almost everywhere.
+\item[(d)] $u^*$ is the relative price of compute that supports the optimum: $R$ is differentiable in
+$(k,S)$ and $R_k/R_S=u^*$.
+\end{enumerate}
+\end{lemma}
+
+The lemma is the standard cost-function description of a CES aggregate with least-cost task assignment; the
+proof in Appendix~\ref{app:proofs} records the details because the identification argument uses them. The
+relative difficulty $v^*=q^{-1}(u^*)$ is the hardest task, relative to knowledge, that machines perform: tasks
+with $D<Av^*$ go to machines and the others to scientists. We write $R(A,k,S)$ also for $k=0$ or $S=0$ by the
+same formula (b) with the infimum; then $R(A,0,S)=S$. From (b), $R$ is nondecreasing in $k$, $S$ and $A$
+(a larger $A$ raises every $Q_A$ and lowers $J_A$), and it is homogeneous of degree one in $(k,S)$.
+
+\subsection{Accumulation and escape}
+
+Knowledge and compute evolve as
+\begin{equation}\label{eq:laws}
+  \dot A=A^{\phi}R(A,k_1,S_1),\qquad
+  \dot K=gA^{\gamma}k_0^{\alpha}-\delta K-C,
+\end{equation}
+with controls $k_0,k_1\ge0$, $k_0+k_1\le K$, $0\le S_1\le \bar S$ and consumption $C\ge0$. The parameters are
+$\phi\in\mathbb R$, $g>0$, $\gamma>0$, $\alpha\in(0,1)$, $\delta\ge0$ and $\bar S>0$. Goods are produced from
+compute $k_0$ with productivity that rises with knowledge; compute used in goods is not available for
+research in the same instant, which is the sense in which compute is rival. Scientists are a fixed pool.
+
+\begin{definition}
+An \emph{admissible path} from $(A_0,K_0)\in(0,\infty)^2$ on $[0,T)$, $0<T\le\infty$, consists of measurable
+controls satisfying the constraints and of positive functions $A,K$ that are absolutely continuous on each
+compact subinterval, start at $(A_0,K_0)$ and satisfy \eqref{eq:laws} almost everywhere. The path
+\emph{escapes} if $T<\infty$ and $A(t)\to\infty$ as $t\uparrow T$.
+\end{definition}
+
+Along any admissible path $A$ is nondecreasing. Since $\dot K\le gA^\gamma K^\alpha$ and $\alpha<1$, compute
+stays finite on any interval on which knowledge stays bounded, so escape is the only way in which a path can
+explode.
+
+\subsection{Observations}
+
+An observation at a state $\omega=(A,k,S)$ with $A,k,S>0$ consists of research output $R(A,k,S)$, the supporting
+relative price $u^*(A,k/S)$, and the full labeled allocation: the compute $m(d)$ and scientist time $n(d)$
+used on each task $d$, up to $F$-null sets. The difficulty distribution $F$ is known. Two profiles
+$q,\tilde q\in\Q$ are \emph{observationally equivalent on} a set $\cO$ of states if they produce the same
+observation at every $\omega\in\cO$. We do not ask how the states in $\cO$ come about: they may be chosen
+by an experimenter who assigns budgets, or visited along a history. Observing an allocation at a state does
+not mean observing what a machine would do on a task to which it is not assigned.
+
+For a set $\cO$ define the largest machine-assigned relative difficulty
+\[
+  \bar v(\cO)=\sup_{\omega\in\cO} q^{-1}\big(u^*(\omega)\big)\in(0,\infty].
+\]
+
+\section{What bounded observations identify}\label{sec:ident}
+
+\begin{theorem}[Identified set]\label{thm:ident}
+Let $q\in\Q$ and let $\cO$ be a nonempty set of states. A profile $\tilde q\in\Q$ is observationally
+equivalent to $q$ on $\cO$ if and only if $\tilde q(v)=q(v)$ for every $v\in[0,\infty)$ with $v\le\bar
+v(\cO)$.
+\end{theorem}
+
+The theorem has two parts. Observations reveal machine productivity on every task that machines perform at
+some observed state, because the compute used on such a task, relative to the scientist time on a task done by
+scientists, is a known function of $Q_A$. And observations reveal nothing else: any continuation of $q$ beyond
+$\bar v(\cO)$ that keeps it strictly decreasing reproduces every price, quantity and assignment. The second
+part does not need the labeled allocation; with only output and prices it holds a fortiori. The first part
+uses it: output and price at a state reveal the value $q(v^*)=u^*$ at the cutoff of that state and one
+integral of $q$ below it (see the proof), not the whole profile on $[0,v^*]$.
+
+The next result shows when the observed range is bounded.
+
+\begin{proposition}[Bounded observations]\label{prop:bound}
+Let $q\in\Q$.
+\begin{enumerate}
+\item[(a)] If $A\ge A_{\rm lo}>0$ and $k/S\le\bar r<\infty$ for every $(A,k,S)\in\cO$, then for every $d_0>0$
+every observed price satisfies
+\[
+  u^*\ \ge\ u_{\rm lo}(d_0)=\min\Big\{q(d_0/A_{\rm lo}),\ \big(F(d_0)/\bar r\big)^{1/\sigma}\Big\},
+\]
+and therefore $\bar v(\cO)\le q^{-1}(u_{\rm lo}(d_0))<\infty$.
+\item[(b)] If $\cO$ contains states $(A_n,k_n,S_n)$ with $A_n$ in a compact subset of $(0,\infty)$ and
+$k_n/S_n\to\infty$, then $\bar v(\cO)=\infty$ and $\cO$ identifies $q$.
+\end{enumerate}
+\end{proposition}
+
+Part (a) is the statement that matters: no set of observations with bounded compute per scientist, at
+knowledge levels bounded away from zero, reaches beyond a finite relative difficulty. The bound is explicit;
+in the example of Section~\ref{sec:example} it is used to certify the splice point. Part (b) shows that
+bounded compute per scientist is the binding restriction: an unbounded sequence at bounded knowledge would
+reveal the whole profile, although only in the limit.
+
+\section{A tail criterion for escape}\label{sec:escape}
+
+To relate the unobserved tail to escape we impose regular tails. Write $f\asymp g$ if $f/g$ is bounded above
+and below by positive constants.
+
+\begin{assumption}[Tails]\label{ass:tails}
+There are $p>0$, $\beta>0$ and $z,m\in\mathbb R$ such that, for all sufficiently large $d$ and $v$,
+\[
+  B(d)\asymp d^{-p}(\log d)^{-z},\qquad q(v)\asymp v^{-\beta}(\log\log v)^{m}.
+\]
+\end{assumption}
+
+The exponent $p$ measures how thin the tail of hard tasks is, and $\beta$ how fast machine productivity falls
+with relative difficulty. Under Assumption~\ref{ass:tails} define
+\[
+  b=\frac{p}{a},\qquad s=\frac{p}{a\beta},\qquad \kappa=\frac{\gamma}{1-\alpha},\qquad
+  \Delta=\phi+b+s\kappa-1,
+\]
+and the slowly varying factors
+\[
+  H(x)=x^{z/a}(\log x)^{ms},\qquad w(x)=H(x)^{(1-\alpha)/(1-\alpha+s)}=x^{e_1}(\log x)^{e_2},
+\]
+\[
+  e_1=\frac{(1-\alpha)z}{a(1-\alpha+s)},\qquad e_2=\frac{(1-\alpha)ms}{1-\alpha+s}.
+\]
+
+\begin{lemma}[Truncated moment]\label{lem:moment}
+For $k,S>0$ let $r=k/S$ and $M_A(r)=\E\min\{Q_A^{-a},r^a\}$. Then
+\[
+  \frac{k}{M_A(r)^{1/a}}\ \le\ R(A,k,S)\ \le\ \frac{2k}{M_A(r)^{1/a}} .
+\]
+\end{lemma}
+
+\begin{lemma}[Cobb-Douglas behavior at high compute]\label{lem:reduced}
+Let Assumption~\ref{ass:tails} hold with $0<s<1$, and fix $0<\lambda_1\le\lambda_2$. Write $x=\log A$. There
+are constants $0<c<C$ and $x_0$ such that for all $A$, $k$, $S>0$ with $x\ge x_0$ and $\lambda_1x\le\log(k/S)\le
+\lambda_2x$,
+\[
+  R(A,k,S)\ \le\ C\,A^{b}k^{s}S^{1-s}H(x),
+\]
+and, if in addition $A^{-p}(k/S)^{a(1-s)}x^{-z}(\log x)^{-ams}\ge1$,
+\[
+  R(A,k,S)\ \ge\ c\,A^{b}k^{s}S^{1-s}H(x).
+\]
+\end{lemma}
+
+The extra condition in the lower bound says that the tasks beyond the easy core carry most of the truncated
+moment; it holds when compute per scientist grows faster than $A^{b/(1-s)}$. The lemma makes precise the sense
+in which $s$ is the elasticity of research with respect to compute and $b$ the elasticity with respect to
+knowledge that comes through automation. Both are tail objects. The first depends on $\beta$, which
+Theorem~\ref{thm:ident} shows is not identified by bounded observations.
+
+\begin{theorem}[Escape criterion]\label{thm:escape}
+Let Assumption~\ref{ass:tails} hold with $0<s<1$.
+\begin{enumerate}
+\item[(a)] If $\Delta<0$, or if $\Delta=0$ and $\int^\infty dx/w(x)=\infty$, then no admissible path from any
+initial state escapes. More precisely, for every initial state there are $C>0$ and $X_0$ such that every
+admissible path satisfies $\log A(t)\le X(t)$, where $X(0)=X_0$ and $\dot X=C$ if $\Delta<0$, $\dot X=Cw(X)$
+if $\Delta=0$.
+\item[(b)] If $\kappa(1-s)>b$ and either $\Delta>0$, or $\Delta=0$ and $\int^\infty dx/w(x)<\infty$, then
+from every initial state a path with the fixed controls $k_1=k_0=K/2$, $S_1=\bar S$, $C=0$ exists, and every
+such path escapes.
+\end{enumerate}
+The integral $\int^\infty dx/w(x)$ is finite if and only if $e_1>1$, or $e_1=1$ and $e_2>1$.
+\end{theorem}
+
+The criterion has a familiar form. On the balanced ray along which compute grows like $A^{\kappa}$, research
+behaves like $A^{\phi+b+s\kappa}$, so $\Delta$ is the excess over one of the total return to knowledge, as in
+the Cobb-Douglas analysis of Aghion, Jones and Jones~\cite{AJJ2019}. The new element is that the return $s\kappa$ that comes through
+compute is a property of the tail of machine productivity. In the critical case $\Delta=0$, compute cannot
+keep pace with knowledge, and the ray has compute below $A^\kappa$ by the factor
+$H^{-1/(1-\alpha+s)}$; the rate $w$ balances the two equations along that ray. The condition $\kappa(1-s)>b$
+in (b) makes compute per scientist on the ray large enough for the lower bound of Lemma~\ref{lem:reduced};
+part (a) does not need it.
+
+\begin{corollary}[Distant targets]\label{cor:targets}
+For $L>A_0$ let $T(L)$ be the infimum, over admissible paths from $(A_0,K_0)$, of the first time at which
+$A$ reaches $L$. Under the conditions of Theorem~\ref{thm:escape}(a), $T(L)\to\infty$ as $L\to\infty$. Under
+the conditions of Theorem~\ref{thm:escape}(b), $T(L)$ is bounded by the escape time of a fixed-split path.
+\end{corollary}
+
+\section{Identical observations, opposite outcomes}\label{sec:main}
+
+\begin{theorem}[Bounded observations do not decide escape]\label{thm:main}
+Let $F$ satisfy the first part of Assumption~\ref{ass:tails} with exponents $(p,z)$, and suppose that
+\begin{equation}\label{eq:window}
+  0<s_c:=\frac{1-\phi-b}{\kappa}<1-\frac{b}{\kappa}.
+\end{equation}
+Let $\cO$ satisfy the bounds of Proposition~\ref{prop:bound}(a), and let $q_0\in\Q$ be arbitrary.
+\begin{enumerate}
+\item[(a)] For every $\beta_f$ and $\beta_s$ with $p/(a(1-b/\kappa))<\beta_f<p/(as_c)<\beta_s$ there are
+$q_f,q_s\in\Q$ with $q_f=q_s=q_0$ on $[0,\bar v(\cO)]$ and $q_i(v)\asymp v^{-\beta_i}$ at infinity. Both are
+observationally equivalent to $q_0$ on $\cO$. With $q_f$ the fixed-split path escapes from every initial
+state; with $q_s$ no admissible path escapes.
+\item[(b)] If moreover $z=z^*:=a(1-\alpha+s_c)/(1-\alpha)$, the same holds with a common power
+$\beta=p/(as_c)$ and $q_i(v)\asymp v^{-\beta}(\log\log v)^{m_i}$, for any $m_f>m^*$ and $m_s\le m^*$, where
+$m^*=(1-\alpha+s_c)/((1-\alpha)s_c)$.
+\item[(c)] If $q_0$ is infinitely differentiable, $q_f$ and $q_s$ can be chosen infinitely differentiable.
+\end{enumerate}
+\end{theorem}
+
+Condition \eqref{eq:window} says that the critical compute elasticity lies strictly inside the range in which
+the escape part of Theorem~\ref{thm:escape} applies; it is equivalent to $\phi+b<1<\phi+\kappa$. The theorem
+holds for every bounded observation set, however large, and for every productivity on the observed range. In
+the language of the literature on bottlenecks, the data cannot tell whether the hardest tasks are a binding
+weak link or a vanishing one. Part (b) shows that the difficulty is not only about the power of the tail: even
+a researcher who knows $\beta$ exactly, and knows the first logarithmic order of the difficulty tail, cannot
+decide escape without the iterated-logarithmic factor of machine productivity. Corollary~\ref{cor:targets}
+then gives the quantitative version: in the economy with $q_f$ every level of knowledge can be reached before
+a fixed date, while in the economy with $q_s$ the minimum time to reach high levels grows without bound.
+
+\section{A numerical example}\label{sec:example}
+
+The example uses $\sigma=a=1/2$, $B(d)=(1+d)^{-2/13}$ (so $p=2/13$, $z=0$), $\phi=1/5$, $g=1$,
+$\gamma=4/5$, $\alpha=1/2$, $\delta=0$ and $\bar S=1$. Then $b=4/13$, $\kappa=8/5$ and $s_c=4/13$, which
+corresponds to $\beta=1$; condition \eqref{eq:window} holds since $1-b/\kappa=21/26$. The observed productivity
+is $q_0(v)=(1+v)^{-1}$. The observation set is
+\[
+  \cO=\{(A,k,S):\ 1\le A\le2,\ 1/2\le S\le1,\ 0<k/S\le10\}.
+\]
+Proposition~\ref{prop:bound}(a) with $d_0=293$ gives $u^*\ge0.0033976$ on $\cO$, hence $\bar
+v(\cO)\le293.33$; the largest machine-assigned relative difficulty on a grid of $\cO$ is $31.18$. We splice
+at $v_0=400$:
+\[
+  q_i(v)=\frac{1}{1+v}\ \ (v\le400),\qquad
+  q_i(v)=\frac{1}{401}\Big(\frac{1+v}{401}\Big)^{-\beta_i}\ \ (v>400),
+\]
+with $\beta_f=1/2$ and $\beta_s=2$. Then $s_f=8/13$, $\Delta_f=32/65>0$ and $\kappa(1-s_f)-b=4/13>0$;
+and $s_s=2/13$, $\Delta_s=-16/65<0$. Both profiles equal $q_0$ on $[0,400]\supset[0,\bar v(\cO)]$ and satisfy
+Assumption~\ref{ass:tails}, so by Theorems~\ref{thm:ident} and~\ref{thm:escape} the two economies are
+observationally equivalent on $\cO$, the fixed split escapes with $q_f$, and no allocation escapes with $q_s$.
+(The profiles have a kink at $v_0$; part (c) of the theorem gives smooth versions, which are not needed for
+the computation.)
+
+The program \texttt{observational\_equivalence.py} computes the frontier, the price and the labeled inputs at
+75 grid points of $\cO$ for $q_0$, $q_f$ and $q_s$; the three agree exactly, as Theorem~\ref{thm:ident}
+requires. Table~\ref{tab:outside} shows the frontier outside $\cO$, at $A=S=1$. Up to $k/S=100$ the cutoff stays
+below $400$ and the three profiles still agree; beyond it they separate.
+
+\begin{table}[ht]\centering\small
+\caption{Research output and the hardest machine task outside the observation set ($A=S=1$)}\label{tab:outside}
+\begin{tabular}{rrrrrrr}\toprule
+ & \multicolumn{3}{c}{Research output $R$} & \multicolumn{3}{c}{Machine-assigned relative difficulty $v^*$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$k/S$ & $q_0$ & $q_f$ & $q_s$ & $q_0$ & $q_f$ & $q_s$\\ \midrule
+$10$ & 2.2198 & 2.2198 & 2.2198 & 31.2 & 31.2 & 31.2\\
+$10^2$ & 4.0261 & 4.0261 & 4.0261 & 262 & 262 & 262\\
+$10^3$ & 7.7658 & 8.6127 & 7.0920 & 2412 & 5698 & 1237\\
+$10^4$ & 15.408 & 24.130 & 10.912 & 23210 & 274400 & 4377\\
+$10^5$ & 30.965 & 79.127 & 15.990 & $2.28\times10^5$ & $1.83\times10^7$ & 14460\\
+$10^6$ & 62.590 & 283.88 & 23.025 & $2.26\times10^6$ & $1.44\times10^9$ & 46490\\
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:paths} and Figure~\ref{fig:paths} follow the fixed-split path $k_1=k_0=K/2$, $S_1=1$, $C=0$ from $A=K=1$ in both economies.
+The two paths coincide while the hardest machine task stays below the splice point. In the economy with $q_f$
+knowledge passes $e^{120}$ before $t=16.81$; in the economy with $q_s$ it reaches $e^{20}$ at $t\approx145$ and
+$e^{25.4}$ at $t=400$. Along the ray $k=A^{8/5}$ the ratio $R/(A^bk^s)$ settles at about $0.0455$ with $q_f$ and
+$2.766$ with $q_s$, as Lemma~\ref{lem:reduced} predicts. These are computations with a standard integrator, not
+proofs; the theorems do not rest on them.
+
+\begin{table}[ht]\centering\small
+\caption{First time at which $\log A$ reaches a level on the fixed-split path}\label{tab:paths}
+\begin{tabular}{rrr}\toprule
+$\log A$ & $q_f$ ($\beta=1/2$) & $q_s$ ($\beta=2$)\\ \midrule
+1 & 1.0876 & 1.0876\\
+2 & 2.6837 & 2.6837\\
+5 & 8.0252 & 8.0912\\
+10 & 13.662 & 22.006\\
+20 & 16.456 & 145.39\\
+40 & 16.805 & not by $t=400$\\
+80 & 16.809 & not by $t=400$\\
+120 & 16.809 & not by $t=400$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=0.45\linewidth,xmin=0,xmax=60,ymin=0,ymax=60,restrict y to domain=0:200,
+  xlabel={time $t$},ylabel={$\log A$},legend pos=south east,legend cell align=left,clip=true]
+\addplot[thick,solid] coordinates {(0.000,0.000) (0.250,0.286) (0.500,0.528) (0.750,0.742) (1.000,0.936) (1.250,1.115) (1.500,1.283) (1.750,1.443) (2.000,1.598) (2.250,1.747) (2.500,1.894) (2.750,2.038) (3.000,2.180) (3.250,2.321) (3.500,2.461) (3.750,2.600) (4.000,2.739) (4.250,2.877) (4.500,3.015) (4.750,3.153) (5.000,3.292) (5.250,3.430) (5.500,3.568) (5.750,3.707) (6.000,3.846) (6.250,3.985) (6.500,4.124) (6.750,4.264) (7.000,4.405) (7.250,4.547) (7.500,4.691) (7.750,4.837) (8.000,4.985) (8.250,5.136) (8.500,5.290) (8.750,5.447) (9.000,5.609) (9.250,5.774) (9.500,5.944) (9.750,6.118) (10.000,6.298) (10.250,6.484) (10.500,6.676) (10.750,6.874) (11.000,7.080) (11.250,7.294) (11.500,7.517) (11.750,7.750) (12.000,7.994) (12.250,8.249) (12.500,8.518) (12.750,8.802) (13.000,9.103) (13.250,9.423) (13.500,9.765) (13.750,10.133) (14.000,10.530) (14.250,10.964) (14.500,11.440) (14.750,11.969) (15.000,12.566) (15.250,13.248) (15.500,14.048) (15.750,15.016) (16.000,16.241) (16.250,17.920) (16.500,20.605) (16.750,28.096) (16.805,40.000) (16.809,80.000) (16.809,120.000)};
+\addlegendentry{$q_f$ ($\beta=1/2$)}
+\addplot[thick,dashed] coordinates {(0.000,0.000) (0.250,0.286) (0.500,0.528) (0.750,0.742) (1.000,0.936) (1.250,1.115) (1.500,1.283) (1.750,1.443) (2.000,1.598) (2.250,1.747) (2.500,1.894) (2.750,2.038) (3.000,2.180) (3.250,2.321) (3.500,2.461) (3.750,2.600) (4.000,2.739) (4.250,2.877) (4.500,3.015) (4.750,3.153) (5.000,3.292) (5.250,3.430) (5.500,3.568) (5.750,3.707) (6.000,3.846) (6.250,3.985) (6.500,4.124) (6.750,4.264) (7.000,4.403) (7.250,4.542) (7.500,4.679) (7.750,4.816) (8.000,4.951) (8.250,5.085) (8.500,5.217) (8.750,5.347) (9.000,5.475) (9.250,5.601) (9.500,5.726) (9.750,5.848) (10.000,5.969) (10.250,6.087) (10.500,6.204) (10.750,6.319) (11.000,6.431) (11.250,6.542) (11.500,6.651) (11.750,6.758) (12.000,6.863) (12.250,6.967) (12.500,7.068) (12.750,7.169) (13.000,7.267) (13.250,7.364) (13.500,7.459) (13.750,7.553) (14.000,7.645) (14.250,7.736) (14.500,7.825) (14.750,7.913) (15.000,8.000) (15.250,8.085) (15.500,8.169) (15.750,8.252) (16.000,8.334) (16.250,8.414) (16.500,8.493) (16.750,8.572) (17.000,8.649) (17.250,8.725) (17.500,8.800) (17.750,8.874) (18.000,8.947) (18.250,9.019) (18.500,9.090) (18.750,9.160) (19.000,9.229) (19.250,9.298) (19.500,9.365) (19.750,9.432) (20.000,9.498) (20.250,9.563) (20.500,9.628) (20.750,9.691) (21.000,9.754) (21.250,9.816) (21.500,9.878) (21.750,9.938) (22.000,9.998) (22.250,10.058) (22.500,10.117) (22.750,10.175) (23.000,10.232) (23.250,10.289) (23.500,10.346) (23.750,10.401) (24.000,10.456) (24.250,10.511) (24.500,10.565) (24.750,10.619) (25.000,10.672) (25.250,10.724) (25.500,10.776) (25.750,10.827) (26.000,10.878) (26.250,10.929) (26.500,10.979) (26.750,11.028) (27.000,11.077) (27.250,11.126) (27.500,11.174) (27.750,11.222) (28.000,11.269) (28.250,11.316) (28.500,11.363) (28.750,11.409) (29.000,11.455) (29.250,11.500) (29.500,11.545) (29.750,11.590) (30.000,11.634) (30.250,11.678) (30.500,11.721) (30.750,11.764) (31.000,11.807) (31.250,11.850) (31.500,11.892) (31.750,11.934) (32.000,11.975) (32.250,12.016) (32.500,12.057) (32.750,12.097) (33.000,12.138) (33.250,12.178) (33.500,12.217) (33.750,12.257) (34.000,12.296) (34.250,12.334) (34.500,12.373) (34.750,12.411) (35.000,12.449) (35.250,12.487) (35.500,12.524) (35.750,12.561) (36.000,12.598) (36.250,12.635) (36.500,12.671) (36.750,12.707) (37.000,12.743) (37.250,12.779) (37.500,12.814) (37.750,12.849) (38.000,12.884) (38.250,12.919) (38.500,12.953) (38.750,12.988) (39.000,13.022) (39.250,13.055) (39.500,13.089) (39.750,13.122) (40.000,13.156) (40.250,13.189) (40.500,13.221) (40.750,13.254) (41.000,13.286) (41.250,13.319) (41.500,13.351) (41.750,13.382) (42.000,13.414) (42.250,13.445) (42.500,13.477) (42.750,13.508) (43.000,13.539) (43.250,13.569) (43.500,13.600) (43.750,13.630) (44.000,13.660) (44.250,13.690) (44.500,13.720) (44.750,13.750) (45.000,13.779) (45.250,13.809) (45.500,13.838) (45.750,13.867) (46.000,13.896) (46.250,13.925) (46.500,13.953) (46.750,13.982) (47.000,14.010) (47.250,14.038) (47.500,14.066) (47.750,14.094) (48.000,14.121) (48.250,14.149) (48.500,14.176) (48.750,14.204) (49.000,14.231) (49.250,14.258) (49.500,14.284) (49.750,14.311) (50.000,14.338) (50.250,14.364) (50.500,14.390) (50.750,14.417) (51.000,14.443) (51.250,14.469) (51.500,14.494) (51.750,14.520) (52.000,14.546) (52.250,14.571) (52.500,14.596) (52.750,14.621) (53.000,14.646) (53.250,14.671) (53.500,14.696) (53.750,14.721) (54.000,14.746) (54.250,14.770) (54.500,14.794) (54.750,14.819) (55.000,14.843) (55.250,14.867) (55.500,14.891) (55.750,14.915) (56.000,14.938) (56.250,14.962) (56.500,14.985) (56.750,15.009) (57.000,15.032) (57.250,15.055) (57.500,15.078) (57.750,15.101) (58.000,15.124) (58.250,15.147) (58.500,15.170) (58.750,15.192) (59.000,15.215) (59.250,15.237) (59.500,15.260) (59.750,15.282) (60.000,15.304)};
+\addlegendentry{$q_s$ ($\beta=2$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Log knowledge on the fixed-split path in the two economies of the example (computed values). The
+path with $q_f$ passes $\log A=120$ before $t=16.81$; the path with $q_s$ reaches $\log A=25.4$ at $t=400$.}
+\label{fig:paths}
+\end{figure}
+
+For the critical version, Theorem~\ref{thm:main}(b) with these parameters requires a difficulty tail with
+$z=z^*=21/26$, that is $B(d)\asymp d^{-2/13}(\log d)^{-21/26}$; then $w(x)=x\,(\log x)^{4m/21}$ and escape is
+feasible exactly when $m>21/4$. The difference between $m=6$ and $m=0$ is a factor $(\log\log v)^{6}$ in
+machine productivity, which no computation on a finite range can display; we report only the exact exponents
+for this case.
+
+\section{Relation to the literature}\label{sec:lit}
+
+Aghion, Jones and Jones~\cite{AJJ2019} study automation in goods and idea production and show that with Cobb-Douglas idea production
+a singularity occurs when the total return to knowledge exceeds one, and that Baumol-type bottlenecks, tasks
+that are essential but hard to improve, can prevent it. Our Theorem~\ref{thm:escape} has the same structure in
+a task model, with two differences: the exponents are derived from the tails of task difficulty and machine
+productivity rather than assumed, and the compute used in research is accumulated and rival with goods. The
+derivation of a Cobb-Douglas form from Pareto tails parallels Jones~\cite{Jones2005}, who derives Cobb-Douglas global
+production functions from Pareto distributions of ideas, building on Kortum~\cite{Kortum1997}.
+
+Weak links, in the sense of Jones~\cite{Jones2011}, are central to recent work on whether automation can produce
+explosive growth. Jones and Tonetti~\cite{JonesTonetti2026} argue that weak links slow the acceleration that automation would
+otherwise produce. Jones et al.~\cite{RSI2026} use a model of recursive self-improvement, with exogenous growth of compute, in
+which the pace of AI progress is ultimately limited by the research tasks on which AI improves most slowly;
+their Appendix C shows that when the slow tasks are the hardest, the path coincides with the path under
+uniform improvement until machines perform every fast task. Our Theorem~\ref{thm:ident} is an exact version of that observation for task-level data, and
+Theorem~\ref{thm:main} shows that, with accumulated rival compute, the unobserved part can decide between
+finite-time escape and no escape. Davidson, Halperin, Houlden and Korinek~\cite{DHHK2026} give conditions for explosive growth in innovation networks
+with feedback through automation; our model has a single research sector and focuses on what the data reveal.
+
+Acemoglu and Restrepo~\cite{AcemogluRestrepo2018} develop the task framework in which machines take over tasks with endogenous
+automation and new tasks. Korinek and Suh~\cite{KorinekSuh2024} model tasks that differ in complexity and show that the
+outcome for wages depends on whether the distribution of task complexity is bounded or has a sufficiently
+thick tail; the tail of difficulty plays a similar role here for knowledge growth. Trammell and Korinek~\cite{TrammellKorinek2023}
+survey models of growth under transformative AI, and Erdil and Besiroglu~\cite{ErdilBesiroglu2023} review arguments for and
+against explosive growth. Nordhaus~\cite{Nordhaus2021} proposes tests for an approaching singularity based on the
+behavior of observable variables and finds that it is not near. Our results concern a different set of
+observables and do not evaluate those tests; they show that within the task model, finite task-level data
+leave the escape question open unless the tail is restricted by assumption. Besiroglu, Emery-Xu and Thompson~\cite{BEXT2024} estimate that AI
+research is more compute-intensive than traditional research, which bears on the compute elasticity $s$ at
+the observed scale, not on its tail value.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What would settle the question.}
+Three kinds of additional information change the conclusion. First, a maintained shape restriction: if $q$
+is known to belong to a family whose members are determined by their values on an interval, such as a
+parametric family or real-analytic functions, Theorem~\ref{thm:ident} identifies $q$ and hence the escape
+verdict. In that case the restriction, not the data, carries the conclusion. Second, observations at
+unboundedly high compute per scientist with knowledge in a bounded range identify $q$ completely
+(Proposition~\ref{prop:bound}(b)), but only in the limit; each finite set of such observations is covered by
+Theorem~\ref{thm:main}. Third, a direct trial of machines on tasks that scientists perform at the observed
+prices would reveal $q$ at those tasks, again only on a finite range.
+
+\paragraph{Where the conclusions stop.}
+The results are about feasibility. We do not model a planner's or a market's choice of allocation, so
+Theorem~\ref{thm:main} does not say that the first economy will escape, only that it can, by a fixed split of
+compute. The labeled observations are exact; with noisy data the identified set can only be larger, but we
+give no quantitative statement. The difficulty distribution is taken as known and productivity is a function of
+relative difficulty only; dropping either assumption enlarges the set of observationally equivalent economies.
+The tail conditions in Assumption~\ref{ass:tails} are of a specific power-logarithmic form, chosen so that
+the critical case can be stated exactly. The numerical example is constructed and is not a calibration.
+
+\section{How this work was carried out}\label{sec:how}
+
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3
+(OpenAI) and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author
+chose the problem, directed the work at each stage, decided which results to pursue and set the standards of
+verification. Under that direction the AI systems were used to derive and check the proofs, to write the
+programs, to run the computations and to draft the text. The author has read the statements of the results
+and followed the overall structure of the proofs, but has not checked every argument line by line. The
+line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments
+separately and corrected them where needed. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+\textbf{Status of the claims:} Lemmas~\ref{lem:frontier}--\ref{lem:reduced}, Theorems~\ref{thm:ident}--\ref{thm:main},
+Proposition~\ref{prop:bound} and Corollary~\ref{cor:targets} are proved in Appendix~\ref{app:proofs}. The exponent
+algebra of Theorem~\ref{thm:escape} and of the example is checked in exact rational arithmetic. Lemmas~\ref{lem:frontier}
+and~\ref{lem:moment} are also checked numerically at random states. The figures in Tables~\ref{tab:outside}
+and~\ref{tab:paths} and the ratios reported in Section~\ref{sec:example} are computed values.
+
+\textbf{Limits:} The results concern feasibility of escape, not optimal choices; observations are exact; the
+difficulty distribution is known; tails have the power-logarithmic form of Assumption~\ref{ass:tails}. The
+example is constructed. The model has one research sector and one goods sector.
+
+\textbf{Programs and saved outputs:} The programs in the folder \texttt{code} of the accompanying package
+(Python, with NumPy, SciPy, mpmath and SymPy) reproduce every number in Section~\ref{sec:example}; the saved
+outputs are in the folder \texttt{results}. The file \texttt{code/README.md} lists the command, the run time and
+the statement supported by each program.
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+Throughout, $\Pr(Q_A=u)=0$ for every $u$, because $q$ is strictly decreasing and $F$ has no atoms. Since $D>0$
+almost surely, $Q_A<1$ almost surely.
+
+\subsection{Proof of Lemma~\ref{lem:frontier}}
+
+(a) For $0<u<1$, $P_A(u)=B(Aq^{-1}(u))>0$ and $\Pr(Q_A>u)=F(Aq^{-1}(u))>0$, so $E_A(u)>0$; also
+$E_A(u)\le u^{-a}$. By dominated convergence and the absence of atoms, $E_A$ and $P_A$ are continuous; $E_A$ is
+nonincreasing and $P_A$ nondecreasing, and $u^{-\sigma}$ is strictly decreasing, so $\Phi_A$ is continuous and
+strictly decreasing. As $u\to1$, $E_A(u)\to\E[Q_A^{-a}\mathbf 1\{Q_A\ge1\}]=0$ and $P_A(u)\to1$, so
+$\Phi_A\to0$. As $u\to0$, $P_A(u)\to\Pr(Q_A\le0)=0$ while $E_A(u)$ increases to $\E Q_A^{-a}>0$, so
+$\Phi_A\to\infty$.
+
+(b) and (c). Fix $u>0$ and put $c(D)=\min\{1,u/Q_A(D)\}$, so $J_A(u)=\int c^a\,dF$. For any feasible
+allocation, $n+um\ge c\,n+c\,Q_Am=c\,x$ pointwise, hence
+\begin{equation}\label{eq:cost}
+  S+uk\ \ge\ \int(n+um)\,dF\ \ge\ \int c\,x\,dF .
+\end{equation}
+Write $\rho=(\sigma-1)/\sigma=-a/\sigma$. By H\"older's inequality with exponents $1/a$ and $1/\sigma$,
+\[
+  \int c^a\,dF=\int (cx)^a x^{-a}\,dF\le\Big(\int cx\,dF\Big)^{a}\Big(\int x^{\rho}\,dF\Big)^{\sigma},
+\]
+so $\int cx\,dF\ge J_A(u)^{1/a}(\int x^\rho dF)^{1/\rho}$. (If $x=0$ on a set of positive measure the output is
+zero and there is nothing to prove.) With \eqref{eq:cost}, the output of every feasible allocation is at most
+$(S+uk)/J_A(u)^{1/a}$, for every $u>0$. Now take $u=u^*$ and the allocation in (c). Its scientist use is
+$\zeta P_A(u^*)=S$ and its compute use is $\zeta (u^*)^{-\sigma}E_A(u^*)=S\Phi_A(u^*)=k$. Its services are
+$x=\zeta$ on scientist tasks and $x=Q_Am=\zeta(u^*/Q_A)^{-\sigma}$ on machine tasks, that is $x=\zeta c^{-\sigma}$.
+Each task uses only its cheapest input, so the second inequality in \eqref{eq:cost} is an equality, the budgets
+bind, and $cx=\zeta c^{a}$ is proportional to $x^{\rho}=\zeta^{\rho}c^{a}$, which is the equality case of H\"older's inequality.
+Hence this allocation attains $(S+u^*k)/J_A(u^*)^{1/a}$, which is therefore both the frontier and the minimum
+over $u$. If another allocation attains the frontier, all inequalities above hold with equality at $u=u^*$:
+each task uses only its cheapest input (ties have measure zero), the budgets bind, and $x$ is proportional to
+$c^{-\sigma}$ almost everywhere; the budget for scientists fixes the factor of proportionality at $\zeta$.
+
+(d) The function $(k',S')\mapsto(S'+u^*k')/J_A(u^*)^{1/a}$ is linear, lies above $R(A,\cdot,\cdot)$ by (b) and
+touches it at $(k,S)$. Moreover $R=\min_u G(u;k,S)$ with $G$ continuous and continuously differentiable in
+$(k,S)$, and for $(k',S')$ near $(k,S)$ the minimizers lie in a compact subset of $(0,1)$ by
+Proposition~\ref{prop:bound}(a) (whose proof uses only (a) of this lemma); the minimizer is unique by (a).
+Danskin's theorem gives differentiability with $R_k=u^*/J_A(u^*)^{1/a}$ and $R_S=1/J_A(u^*)^{1/a}$.
+
+\emph{Continuity.} For $(A,k,S)$ in a compact subset of $(0,\infty)^3$ the minimizers lie in a compact
+$[u_{\rm lo},1]$ by Proposition~\ref{prop:bound}(a), and $(A,u)\mapsto J_A(u)$ is continuous by dominated
+convergence. Hence $R$ is continuous on $(0,\infty)^3$. For $k=0$ the infimum in (b) is $S$, since $J_A\le1$ and
+$J_A(u)\to1$ as $u\to\infty$.
+
+\subsection{Proof of Theorem~\ref{thm:ident}}
+
+\emph{If.} Suppose $\tilde q=q$ on $[0,\bar v]\cap[0,\infty)$, where $\bar v=\bar v(\cO)$. Take $\omega=(A,k,S)\in\cO$,
+with price $u^*$ and cutoff $v^*=q^{-1}(u^*)\le\bar v$ under $q$. Then $\tilde q=q$ on $[0,v^*]$, so
+$\tilde q(v^*)=u^*$, and since $\tilde q$ is strictly decreasing, $\tilde q(v)<u^*$ for $v>v^*$. Thus the sets
+$\{\tilde Q_A>u^*\}$ and $\{Q_A>u^*\}$ both equal $\{D<Av^*\}$, the two productivities coincide on it, and
+$\tilde P_A(u^*)=P_A(u^*)$, $\tilde E_A(u^*)=E_A(u^*)$. Hence $\tilde\Phi_A(u^*)=k/S$, and by
+Lemma~\ref{lem:frontier}(a) applied to $\tilde q$, $u^*$ is also the price under $\tilde q$. By (b) and (c) of the
+lemma, output, the allocation and the scale $\zeta$ coincide, since $\tilde J_A(u^*)=\tilde P_A(u^*)+(u^*)^a\tilde
+E_A(u^*)=J_A(u^*)$.
+
+\emph{Only if.} Suppose the observations coincide at $\omega=(A,k,S)\in\cO$. By Lemma~\ref{lem:frontier}(c) the
+set of machine tasks $\{d:m(d)>0\}$ is $\{D<Av^*\}$ up to a null set, the scientist time on scientist tasks is
+$\zeta$, and the compute on a machine task $d$ is $\zeta (u^*)^{-\sigma}Q_A(d)^{-a}$. Hence
+\[
+  Q_A(d)=\Big(\frac{\zeta\,(u^*)^{-\sigma}}{m(d)}\Big)^{1/a}
+\]
+for almost every $d<Av^*$, and the same formula with the same observed $\zeta,u^*,m$ gives $\tilde Q_A(d)$. So
+$\tilde q(d/A)=q(d/A)$ for $F$-almost every $d<Av^*$. As $F$ has a positive density, this holds on a dense subset
+of $[0,v^*]$, and by continuity on all of $[0,v^*]$. Taking the union over $\omega\in\cO$ and using continuity
+once more at $\bar v$ when it is finite gives $\tilde q=q$ on $[0,\bar v]\cap[0,\infty)$.
+
+\emph{Output and price alone.} By the clearing condition $E_A(u^*)=(k/S)(u^*)^{\sigma}P_A(u^*)$, so
+$J_A(u^*)=P_A(u^*)+(u^*)^aE_A(u^*)=P_A(u^*)(1+u^*k/S)$. Output and price give $J_A(u^*)$ through (b) of the
+lemma, hence $P_A(u^*)=B(Av^*)$, hence $v^*$, since $B$ is strictly decreasing. So output and price at a state
+reveal the value $q(v^*)=u^*$; the remaining information they carry is $E_A(u^*)$, a single integral of
+$q^{-a}$ over $[0,v^*]$.
+
+\subsection{Proof of Proposition~\ref{prop:bound}}
+
+(a) Let $(A,k,S)\in\cO$ and $u<u_{\rm lo}(d_0)$. For $D\le d_0$, $Q_A(D)=q(D/A)\ge q(d_0/A_{\rm lo})>u$, so
+these tasks are machine tasks and, since $Q_A\le1$, $E_A(u)\ge F(d_0)$. With $P_A(u)\le1$,
+\[
+  \Phi_A(u)\ge u^{-\sigma}F(d_0)>u_{\rm lo}(d_0)^{-\sigma}F(d_0)\ge \bar r\ge k/S .
+\]
+So $u$ does not clear, and $u^*\ge u_{\rm lo}(d_0)$. Then $q^{-1}(u^*)\le q^{-1}(u_{\rm lo}(d_0))$.
+
+(b) Let $A_n\in[A_1,A_2]\subset(0,\infty)$ and suppose $u^*_n\ge u_0>0$ along a subsequence. For $u\ge u_0$,
+$u^{-\sigma}\le u_0^{-\sigma}$, $E_{A}(u)\le u_0^{-a}$, and $P_{A}(u)\ge P_{A}(u_0)=B(Aq^{-1}(u_0))\ge
+B(A_2q^{-1}(u_0))>0$. So $\Phi_{A_n}(u^*_n)$ is bounded along the subsequence, contradicting
+$\Phi_{A_n}(u_n^*)=k_n/S_n\to\infty$. Hence $u_n^*\to0$ and $q^{-1}(u_n^*)\to\infty$, so $\bar v(\cO)=\infty$ and
+Theorem~\ref{thm:ident} gives identification.
+
+\subsection{Proof of Lemma~\ref{lem:moment}}
+
+Let $r=k/S$. At $u=1/r$, $S+uk=2S$ and $J_A(1/r)=r^{-a}\E\min\{r^a,Q_A^{-a}\}=r^{-a}M_A(r)$, so by
+Lemma~\ref{lem:frontier}(b) $R\le 2S\,r/M_A(r)^{1/a}=2k/M_A(r)^{1/a}$. For the lower bound take any $u>0$. If
+$u\le1/r$, then $S+uk\ge S$ and $J_A(u)\le J_A(1/r)$, so the ratio is at least $S/J_A(1/r)^{1/a}=k/M_A(r)^{1/a}$.
+If $u\ge1/r$, then $S+uk\ge uk$ and $J_A(u)/u^a=\E\min\{u^{-a},Q_A^{-a}\}\le M_A(r)$, so the ratio is at least
+$uk/(uM_A(r)^{1/a})=k/M_A(r)^{1/a}$.
+
+\subsection{Proof of Lemma~\ref{lem:reduced}}
+
+Write $\tau(v)=v^{-\beta}(\log\log v)^m$ and $v(y)=q^{-1}(y^{-1/a})$ for $y>1$. Since $Q_A<1$ almost surely,
+$\Pr(Q_A^{-a}>y)=1$ for $y<1$, and for $y\ge1$, $\Pr(Q_A^{-a}>y)=\Pr(D>Av(y))=B(Av(y))$. So for $r\ge1$,
+\begin{equation}\label{eq:layer}
+  M_A(r)=1+\int_1^{r^a}B(Av(y))\,dy .
+\end{equation}
+
+\emph{Step 1: the inverse of $q$.} For large $y$, $v(y)$ is large and $c_1\tau(v(y))\le y^{-1/a}\le C_1\tau(v(y))$.
+For large $v$, $v^{-2\beta}\le\tau(v)\le v^{-\beta/2}$, which gives $\frac{1}{2a\beta}\log y-c_2\le\log v(y)\le
+\frac{2}{a\beta}\log y+c_2$. Hence $\log\log v(y)=\log\log y+O(1)$, so $(\log\log v(y))^m\asymp(\log\log y)^m$,
+and from $v(y)^{\beta}\asymp y^{1/a}(\log\log v(y))^m$,
+\[
+  v(y)\asymp y^{1/(a\beta)}(\log\log y)^{m/\beta}\qquad(y\ge y_1).
+\]
+
+\emph{Step 2: the integrand.} Let $A\ge e^{x_0}$ with $x_0$ large, $y\in[y_1,r^a]$, and $\lambda_1x\le\log r\le
+\lambda_2x$. Then $Av(y)\ge A$ is large, and $x\le\log(Av(y))\le x+\log v(r^a)\le(1+c_3\lambda_2)x+c_4$, so
+$\log(Av(y))\asymp x$ and $(\log(Av(y)))^{-z}\asymp x^{-z}$ for either sign of $z$. By Step 1 and
+Assumption~\ref{ass:tails},
+\[
+  B(Av(y))\asymp A^{-p}x^{-z}\,y^{-s}\,(\log\log y)^{-ams},
+\]
+using $p/(a\beta)=s$ and $pm/\beta=ams$.
+
+\emph{Step 3: the integral.} Let $L(y)=(\log\log y)^{-ams}$ and $Y\ge y_1^2$. On $[\sqrt Y,Y]$,
+$\log\log y=\log\log Y+O(1)$, so $L(y)\asymp L(Y)$ there and $\int_{\sqrt Y}^Y y^{-s}L(y)dy\asymp Y^{1-s}L(Y)$ (for
+the lower bound use $[Y/2,Y]$). On $[y_1,\sqrt Y]$ the integral is at most $c\,Y^{(1-s)/2}\max_{[y_1,\sqrt Y]}L$,
+which is $o(Y^{1-s}L(Y))$ because $L$ is a power of $\log\log y$. So $\int_{y_1}^Y y^{-s}L(y)\,dy\asymp
+Y^{1-s}L(Y)$. With $Y=r^a$ and $\log\log r^a=\log x+O(1)$ we obtain
+\[
+  \int_{y_1}^{r^a}B(Av(y))\,dy\ \asymp\ \Theta:=A^{-p}x^{-z}r^{a(1-s)}(\log x)^{-ams}.
+\]
+
+\emph{Step 4: the bounds.} From \eqref{eq:layer}, $c_5\Theta\le M_A(r)\le y_1+C_5\Theta$. By
+Lemma~\ref{lem:moment}, $R\le 2k(c_5\Theta)^{-1/a}$, and
+\[
+  k\,\Theta^{-1/a}=k\,A^{p/a}x^{z/a}r^{-(1-s)}(\log x)^{ms}=A^{b}k^{s}S^{1-s}H(x).
+\]
+If $\Theta\ge1$, then $M_A(r)\le(y_1+C_5)\Theta$ and $R\ge k((y_1+C_5)\Theta)^{-1/a}$, which is the lower bound.
+
+\subsection{Proof of Theorem~\ref{thm:escape}}
+
+We use comparison with a point that moves along a ray in the $(A,K)$ plane. A \emph{ray} is a function
+$x\mapsto K_\star(x)$, positive, continuously differentiable and increasing for large $x$, with
+$K_\star(x)\to\infty$.
+
+\emph{A comparison lemma.} Let $(A,K)$ be an admissible path on $[0,T)$, and let $X$ solve $\dot X=\Psi(X)$ on
+$[0,T_X)$ with $\Psi$ positive and continuous. Suppose $A(0)<e^{X(0)}$, $K(0)<K_\star(X(0))$, and for all $X\ge
+X(0)$,
+\begin{equation}\label{eq:super}
+  e^{\phi X}R\big(e^X,K_\star(X),\bar S\big)<\Psi(X)\,e^{X},\qquad
+  g\,e^{\gamma X}K_\star(X)^{\alpha}<\Psi(X)\,K_\star'(X).
+\end{equation}
+Then $A(t)<e^{X(t)}$ and $K(t)<K_\star(X(t))$ for all $t<\min\{T,T_X\}$. Indeed, let $t_1$ be the first time at which
+one of the strict inequalities fails, and suppose $A(t_1)=e^{X(t_1)}$ (the other case is the same). On $[0,t_1]$,
+$A\le e^X$ and $K\le K_\star(X)$, so by monotonicity of $R$ in $A$, $k_1\le K$ and $S_1\le\bar S$,
+\[
+  \frac{d}{dt}\big(A-e^{X}\big)\le A^{\phi}R\big(e^{X},K_\star(X),\bar S\big)-\Psi(X)e^{X}\quad\text{a.e. on }[0,t_1].
+\]
+The right side is continuous in $t$ and, by \eqref{eq:super}, negative at $t_1$ (where $A=e^X$), hence on some
+$[t_1-\epsilon,t_1]$. Integrating, $A(t_1)-e^{X(t_1)}<A(t_1-\epsilon)-e^{X(t_1-\epsilon)}<0$, a contradiction.
+For $K$ use $\dot K\le gA^\gamma K^\alpha\le g e^{\gamma X}K^\alpha$ in the same way.
+
+The reverse lemma holds for the fixed-split path with $k_1=k_0=K/2$, $S_1=\bar S$, $C=0$: if
+$A(t_0)>e^{Y(t_0)}$, $K(t_0)>K_\star(Y(t_0))$, $\dot Y=\psi(Y)$ and, for $Y\ge Y(t_0)$,
+\begin{equation}\label{eq:sub}
+  e^{\phi Y}R\big(e^Y,K_\star(Y)/2,\bar S\big)>\psi(Y)\,e^{Y},\qquad
+  g\,e^{\gamma Y}\big(K_\star(Y)/2\big)^{\alpha}-\delta K_\star(Y)>\psi(Y)\,K_\star'(Y),
+\end{equation}
+then $A>e^Y$ and $K>K_\star(Y)$ as long as both are defined. The proof is the same, using that
+$gA^\gamma(K/2)^\alpha-\delta K$ is increasing in $A$ and continuous.
+
+\emph{Rates along a ray.} Let $K_\star(x)=e^{\kappa' x}\ell(x)$ with $\kappa'>0$ and $\ell$ a product of powers of
+$x$ and $\log x$. Then $\log(K_\star/\bar S)\asymp x$, so Lemma~\ref{lem:reduced} applies with suitable
+$\lambda_1,\lambda_2$, and $K_\star'(x)/K_\star(x)\to\kappa'$. Writing $\Delta'=\phi+b+s\kappa'-1$,
+\begin{equation}\label{eq:rates}
+  \frac{e^{\phi x}R(e^x,K_\star,\bar S)}{e^x}\le C\,e^{\Delta' x}\ell^{s}H,\qquad
+  \frac{g e^{\gamma x}K_\star^\alpha}{K_\star}=g\,e^{(\gamma-(1-\alpha)\kappa')x}\ell^{-(1-\alpha)},
+\end{equation}
+and the first inequality reverses, with $K_\star/2$ and a smaller constant, when
+\[
+\Theta=e^{-px}(K_\star/\bar S)^{a(1-s)}x^{-z}(\log x)^{-ams}\to\infty,
+\]
+which holds when $\kappa'(1-s)>b$.
+
+\emph{Part (a), $\Delta<0$.} Take $\kappa'\in(\kappa,\kappa-\Delta/s)$ and $\ell=1$. Then $\Delta'<0$ and
+$\gamma-(1-\alpha)\kappa'<0$, so both rates in \eqref{eq:rates} tend to zero. With $\Psi\equiv1$ the conditions
+\eqref{eq:super} hold for $X\ge X_1$. Choose $X(0)\ge X_1$ with $e^{X(0)}>A_0$ and $K_\star(X(0))>K_0$. Then
+$X(t)=X(0)+t$ is finite for all $t$, and $A(t)<e^{X(t)}$ on the whole path; no path escapes.
+
+\emph{Part (a), $\Delta=0$.} Take $\kappa'=\kappa$ and $\ell=H^{-1/(1-\alpha+s)}$. Then $\ell^sH=w$ and
+$\ell^{-(1-\alpha)}=w$ (the exponent algebra is checked in \texttt{exponents.py}), and $\gamma=(1-\alpha)\kappa$.
+So both rates in \eqref{eq:rates} are at most a constant times $w$, while $K_\star'/K_\star\ge\kappa/2$ for large
+$x$. With $\Psi=Cw$ and $C$ large, \eqref{eq:super} holds for large $X$. If $\int^\infty dx/w=\infty$, the
+solution of $\dot X=Cw(X)$ is finite for all $t$, and again $A(t)<e^{X(t)}$.
+
+\emph{Part (b).} First, the fixed-split path exists and either escapes or exists for all time with $A,K\to\infty$.
+The right side of the fixed-split system is continuous on $(0,\infty)^2$ by Lemma~\ref{lem:frontier}, so a solution
+exists by Peano's theorem and continues until it leaves every compact subset of $(0,\infty)^2$. Along it $A$ is
+nondecreasing, $K\ge K_0e^{-\delta t}$, and $K$ is bounded on intervals on which $A$ is bounded; so on a bounded
+maximal interval $A\to\infty$, which is escape. Since $R(A,K/2,\bar S)\ge R(A,0,\bar S)=\bar S$,
+$\dot A\ge \bar SA^\phi$, so $A\to\infty$ (in finite or infinite time). Then
+$\frac{d}{dt}K^{1-\alpha}=(1-\alpha)\big(g2^{-\alpha}A^\gamma-\delta K^{1-\alpha}\big)$ has a forcing term that tends
+to infinity, so $K\to\infty$ as well.
+
+If $\Delta>0$, choose $\kappa'<\kappa$ with $\kappa'(1-s)>b$ and $\Delta'>0$ (possible because $\kappa(1-s)>b$ and
+$\Delta>0$), and $\ell=1$. The rates in \eqref{eq:rates} are then at least $c\,e^{\Delta'x}H(x)$ and
+$g2^{-\alpha}e^{(\gamma-(1-\alpha)\kappa')x}-\delta$, with both exponents positive. Let $\eta$ be half the smaller
+exponent and $\psi(Y)=c'e^{\eta Y}$ with $c'$ small; \eqref{eq:sub} holds for large $Y$, and $\int^\infty dY/\psi<\infty$.
+If $\Delta=0$ and $\int^\infty dx/w<\infty$, take $\kappa'=\kappa$, $\ell=H^{-1/(1-\alpha+s)}$ and $\psi=c'w$. Then
+$w\to\infty$ (finiteness of the integral requires $e_1\ge1$), $\Theta\to\infty$ because $\kappa(1-s)>b$, the
+knowledge rate is at least a constant times $w$, and the capital rate is $g2^{-\alpha}w-\delta\ge g2^{-\alpha}w/2$ for
+large $x$; with $c'$ small, \eqref{eq:sub} holds for large $Y$.
+
+In both cases let $Y_1$ be such that \eqref{eq:sub} holds for $Y\ge Y_1$. Since $A,K\to\infty$ along the path
+(unless it has escaped already), there is $t_0$ with $\log A(t_0)>Y_1+1$ and $K(t_0)>K_\star(Y_1+1)$; set
+$Y(t_0)=Y_1+1$, so that the reverse lemma applies from $t_0$. The solution $Y$ reaches infinity at a finite time because $\int^\infty dY/\psi<\infty$, and $A>e^{Y}$ until then, so
+the path escapes no later than that time.
+
+Finally, $\int^\infty x^{-e_1}(\log x)^{-e_2}dx$ is finite exactly when $e_1>1$, or $e_1=1$ and $e_2>1$; this is
+the standard Bertrand integral.
+
+\subsection{Proof of Corollary~\ref{cor:targets}}
+
+Under (a), every admissible path from $(A_0,K_0)$ satisfies $\log A(t)\le X(t)$ with the same $X$, so $A$ reaches
+$L$ no earlier than $\int_{X_0}^{\log L}dx/\Psi(x)$, which tends to infinity as $L\to\infty$ because $\int^\infty
+dx/\Psi=\infty$. Under (b), the fixed-split path reaches every level before its escape time.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+Let $\bar v=\bar v(\cO)$ for $q_0$; it is finite by Proposition~\ref{prop:bound}(a). For (a), let
+$\tau_i(v)=v^{-\beta_i}$, and for (b) let $\tau_i(v)=v^{-\beta}(\log\log v)^{m_i}$. Choose $c\ge e^e$ so large that
+each $\tau_i$ is strictly decreasing on $[c,\infty)$; this is possible because $d\log\tau_i/d\log v=-\beta_i+
+m_i/(\log v\log\log v)$ is negative for large $v$. Define
+\[
+  q_i(v)=q_0(v)\ \ (v\le\bar v),\qquad q_i(v)=q_0(\bar v)\,\frac{\tau_i(v-\bar v+c)}{\tau_i(c)}\ \ (v>\bar v).
+\]
+Then $q_i\in\Q$, $q_i=q_0$ on $[0,\bar v]$, and $q_i(v)\asymp\tau_i(v)$ at infinity, so $q_i$ satisfies
+Assumption~\ref{ass:tails} with $(\beta_i,m_i)$ ($m_i=0$ in (a)). By Theorem~\ref{thm:ident} both are
+observationally equivalent to $q_0$ on $\cO$.
+
+(a) Let $s_i=p/(a\beta_i)$. The bounds on $\beta_f$ give $s_c<s_f<1-b/\kappa<1$, so $\Delta_f=\kappa(s_f-s_c)>0$ and
+$\kappa(1-s_f)>b$; Theorem~\ref{thm:escape}(b) gives escape. The bound on $\beta_s$ gives $0<s_s<s_c$, so
+$\Delta_s<0$, and Theorem~\ref{thm:escape}(a) excludes escape.
+
+(b) Now $s=s_c$, so $\Delta=0$ and $\kappa(1-s)>b$ by \eqref{eq:window}. With $z=z^*$, $e_1=1$, and $e_2>1$ if and only if
+$m>m^*$. Theorem~\ref{thm:escape} gives escape for $m_f>m^*$ and excludes it for $m_s\le m^*$.
+
+(c) Suppose $q_0$ is infinitely differentiable on $[0,\infty)$. Let $\chi$ be infinitely differentiable and
+nondecreasing on $\mathbb R$ with $\chi=0$ on $(-\infty,\bar v+1]$ and $\chi=1$ on $[\bar v+2,\infty)$. Choose $c$
+as above with $c>\bar v+1$ and $\lambda>0$ so small that $\lambda\tau_i(v+c)<q_0(v)$ on $[\bar v+1,\bar v+2]$, and set
+\[
+  \log q_i(v)=(1-\chi(v))\log q_0(v)+\chi(v)\log\big(\lambda\tau_i(v+c)\big).
+\]
+Then $q_i=q_0$ on $[0,\bar v+1]$, $q_i$ is infinitely differentiable, and
+\[
+  (\log q_i)'=(1-\chi)(\log q_0)'+\chi\,(\log\tau_i)'(v+c)+\chi'\big(\log(\lambda\tau_i(v+c))-\log q_0\big).
+\]
+The first two terms are nonpositive and not both zero on any interval, and the last is nonpositive because
+$\chi'\ge0$ and $\chi'=0$ outside $[\bar v+1,\bar v+2]$. So $q_i$ is strictly decreasing, belongs to $\Q$, equals
+$\lambda\tau_i(v+c)$ for $v\ge\bar v+2$, and the arguments of (a) and (b) apply unchanged.
+
+\begin{thebibliography}{99}
+
+\bibitem{AcemogluRestrepo2018}
+Acemoglu, Daron, and Pascual Restrepo (2018). ``The Race between Man and Machine: Implications of Technology for
+Growth, Factor Shares, and Employment.'' \emph{American Economic Review} 108(6): 1488--1542.
+\url{https://doi.org/10.1257/aer.20160696}
+
+\bibitem{AJJ2019}
+Aghion, Philippe, Benjamin F. Jones, and Charles I. Jones (2019). ``Artificial Intelligence and Economic
+Growth.'' In Ajay Agrawal, Joshua Gans and Avi Goldfarb (eds.), \emph{The Economics of Artificial
+Intelligence: An Agenda}, 237--282. University of Chicago Press. NBER Working Paper 23928 (2017).
+\url{https://www.nber.org/chapters/c14015}
+
+\bibitem{BEXT2024}
+Besiroglu, Tamay, Nicholas Emery-Xu, and Neil Thompson (2024). ``Economic Impacts of AI-Augmented R\&D.''
+\emph{Research Policy} 53(7): 105037. \url{https://doi.org/10.1016/j.respol.2024.105037}
+
+\bibitem{DHHK2026}
+Davidson, Tom, Basil Halperin, Thomas Houlden, and Anton Korinek (2026). ``When Does Automating AI Research
+Produce Explosive Growth? Feedback Loops in Innovation Networks.'' NBER Working Paper 35155.
+\url{https://doi.org/10.3386/w35155}
+
+\bibitem{ErdilBesiroglu2023}
+Erdil, Ege, and Tamay Besiroglu (2023). ``Explosive Growth from AI Automation: A Review of the Arguments.''
+arXiv:2309.11690. \url{https://arxiv.org/abs/2309.11690}
+
+\bibitem{Jones2005}
+Jones, Charles I. (2005). ``The Shape of Production Functions and the Direction of Technical Change.''
+\emph{Quarterly Journal of Economics} 120(2): 517--549. \url{https://doi.org/10.1162/0033553053970142}
+
+\bibitem{Jones2011}
+Jones, Charles I. (2011). ``Intermediate Goods and Weak Links in the Theory of Economic Development.''
+\emph{American Economic Journal: Macroeconomics} 3(2): 1--28. \url{https://doi.org/10.1257/mac.3.2.1}
+
+\bibitem{RSI2026}
+Jones, Charles I., Johannes Hermle, Benjamin F. Jones, Anton Korinek, Christopher Tonetti, and Peter McCrory
+(2026). ``Recursive Self-Improvement and the Pace of AI Progress.'' The Anthropic Institute Working Paper
+2026-04, 10 December 2026. \url{https://www.anthropic.com/research/working-papers/2026-04}
+
+\bibitem{JonesTonetti2026}
+Jones, Charles I., and Christopher Tonetti (2026). ``Past Automation and Future AI: How Weak Links Tame the
+Growth Explosion.'' NBER Working Paper 36050. \url{https://www.nber.org/papers/w36050}
+
+\bibitem{KorinekSuh2024}
+Korinek, Anton, and Donghyun Suh (2024). ``Scenarios for the Transition to AGI.'' NBER Working Paper 32255.
+\url{https://doi.org/10.3386/w32255}
+
+\bibitem{Kortum1997}
+Kortum, Samuel S. (1997). ``Research, Patenting, and Technological Change.'' \emph{Econometrica} 65(6):
+1389--1419. \url{https://doi.org/10.2307/2171741}
+
+\bibitem{Nordhaus2021}
+Nordhaus, William D. (2021). ``Are We Approaching an Economic Singularity? Information Technology and the Future
+of Economic Growth.'' \emph{American Economic Journal: Macroeconomics} 13(1): 299--332.
+\url{https://doi.org/10.1257/mac.20170105}
+
+\bibitem{TrammellKorinek2023}
+Trammell, Philip, and Anton Korinek (2023). ``Economic Growth under Transformative AI.'' NBER Working Paper
+31815. \url{https://doi.org/10.3386/w31815}
+
+\end{thebibliography}
+
+\end{document}

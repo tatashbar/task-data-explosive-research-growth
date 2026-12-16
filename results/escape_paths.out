@@ -1,0 +1,22 @@
+Part 1. R / (A^b k^s) on the ray k = A^(8/5), S = 1  (b = 4/13; s = p/(a beta))
+   log A    fast (s=8/13)    slow (s=2/13)
+       5         0.088321         2.405742
+      10         0.049880         2.743087
+      20         0.045183         2.765784
+      30         0.045411         2.765890
+      40         0.045514         2.765891
+      60         0.045544         2.765891
+
+Part 2. First time at which log A reaches each level on the fixed-split path
+        (start A = 1, K = 1; '-' means not reached by t = 400)
+   log A           fast           slow
+       1       1.087627       1.087627
+       2       2.683714       2.683714
+       5       8.025163       8.091235
+      10      13.662007      22.006309
+      20      16.455796     145.389037
+      40      16.804684              -
+      80      16.808921              -
+     120      16.808922              -
+  fast: integration ended at t = 16.808922 with log A = 120.0000 (A termination event occurred.)
+  slow: integration ended at t = 400.000000 with log A = 25.3739 (The solver successfully reached the end of the integration interval.)

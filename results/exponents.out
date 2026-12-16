@@ -1,0 +1,15 @@
+1. Balanced ray at Delta = 0 (exponents of H)
+   knowledge-rate exponent minus target exponent: 0
+   capital-rate exponent minus target exponent:   0
+
+2. Example parameters: a = 1/2, p = 2/13, phi = 1/5, gamma = 4/5, alpha = 1/2
+   b = p/a = 4/13,  kappa = gamma/(1-alpha) = 8/5
+   critical s = (1 - phi - b)/kappa = 4/13  (beta = p/(a s) = 1)
+   tail dominance kappa(1-s) > b holds for s < 21/26  (beta > 8/21)
+   beta = 1/2: s = 8/13, Delta = phi + b + s kappa - 1 = 32/65, kappa(1-s) - b = 4/13
+   beta = 1: s = 4/13, Delta = phi + b + s kappa - 1 = 0, kappa(1-s) - b = 4/5
+   beta = 2: s = 2/13, Delta = phi + b + s kappa - 1 = -16/65, kappa(1-s) - b = 68/65
+
+3. Critical version (beta = 1, Delta = 0): w(x) = x^e1 (log x)^e2
+   e1 = 26*z/21,  e2 = 4*m/21
+   e1 = 1 at z = 21/26;  at that z, e2 > 1 iff m > 21/4
